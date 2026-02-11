@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alba Coolies | Canil Especializado</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #d4a373;
+            --secondary: #faedcd;
+            --dark: #333d29;
+            --white: #ffffff;
+            --gray: #f8f9fa;
+            --whatsapp: #25d366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--white);
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- NAVEGAÇÃO --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 0.8rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            height: 90px;
+        }
+
+        .logo img {
+            height: 100px;
+            width: auto;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary);
+            z-index: 1001;
+            /* Fica acima do menu aberto */
+            padding: 10px;
+        }
+
+        /* --- SEÇÕES --- */
+        section {
+            padding: 100px 8%;
+        }
+
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('/assets/dog_mandala.jpeg') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        #home h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem 2.8rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        #quem-somos {
+            background: var(--gray);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .img-about {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 20px 20px 0 var(--secondary);
+        }
+
+        /* Missão, Visão e Valores */
+        .mvv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Árvore Genealógica e Transparência */
+        .genealogia-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .img-genealogia {
+            max-width: 100%;
+            border-radius: 15px;
+            border: 5px solid var(--secondary);
+        }
+
+        .destaques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 65px;
+            height: 65px;
+            bottom: 40px;
+            right: 40px;
+            background-color: var(--whatsapp);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            height: 45px;
+            margin-bottom: 1rem;
+            filter: brightness(0) invert(1);
+        }
+
+        /* --- AJUSTES MOBILE --- */
+        @media (max-width: 992px) {
+            nav {
+                padding: 0.5rem 5%;
+                height: 75px;
+            }
+
+            .logo img {
+                height: 70px;
+            }
+
+            #quem-somos,
+            #loja-fisica {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                position: fixed;
+                top: 0;
+                right: -100%;
+                background: var(--white);
+                width: 100%;
+                height: 100vh;
+                transition: 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+                z-index: 1000;
+                box-shadow: none;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                margin: 1.2rem 0;
+                margin-left: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.3rem;
+            }
+
+            #home h1 {
+                font-size: 2.5rem;
+            }
+
+            .img-about {
+                box-shadow: 10px 10px 0 var(--secondary);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="https://wa.me/5583986827905?text=Olá! Gostaria de informações sobre os filhotes disponíveis no Alba Coolies."
+        class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <nav>
+        <a href="#home" class="logo">
+            <img src="/assets/logo.png" alt="Alba Coolies Canil Logo">
+        </a>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home">Início</a></li>
+            <li><a href="#quem-somos">O Canil</a></li>
+            <li><a href="#transparencia">Transparência</a></li>
+            <li><a href="#linhagem">Linhagem</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div data-aos="fade-up">
+            <h1>Excelência em Linhagem Canina</h1>
+            <p>Sua oportunidade de levar para casa um companheiro de raça pura e procedência garantida.</p>
+            <a href="https://wa.me/5583986827905?text=Olá! Gostaria de informações sobre os filhotes disponíveis no Alba Coolies." class="btn">Ver Filhotes Disponíveis</a>
+        </div>
+    </section>
+
+    <section id="quem-somos">
+        <img src="/assets/imagem_001.png" alt="Matriz do Canil" class="img-about" data-aos="fade-right">
+        <div data-aos="fade-left">
+            <h2>Dedicados à <br><span style="color: var(--primary)">Criação Responsável</span></h2>
+            <p>No Canil Alba Coolies, nosso foco é a venda de exemplares que seguem rigorosamente os padrões da raça.
+                Cada filhote é criado com acompanhamento veterinário constante, garantindo que você receba um novo
+                membro da família saudável e sociabilizado.</p>
+        </div>
+    </section>
+
+    <section id="valores" style="background-color: var(--white); padding-top: 50px;">
+        <div class="mvv-grid">
+            <div class="card" data-aos="fade-up">
+                <i class="fas fa-paw"></i>
+                <h3>Missão</h3>
+                <p>Criar companheiros extraordinários em um ambiente de liberdade e respeito, garantindo que cada
+                    filhote Alba Coolies leve alegria e saúde para sua nova família.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-bullseye"></i>
+                <h3>Visão</h3>
+                <p>Transformar a relação entre criadores e tutores, sendo reconhecido por uma criação humanizada que
+                    prioriza o bem-estar animal acima de qualquer interesse comercial.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="400">
+                <i class="fas fa-heart"></i>
+                <h3>Valores</h3>
+                <p>Amor incondicional, respeito à natureza, socialização humanizada e total responsabilidade no
+                    acompanhamento pós-venda.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="transparencia" style="background-color: var(--gray);">
+        <div style="text-align: center;" data-aos="fade-up">
+            <h2>Saúde e Garantia</h2>
+            <p style="max-width: 600px; margin: 0 auto 30px;">Acreditamos na transparência total. Todos os nossos
+                reprodutores e filhotes possuem histórico de saúde documentado.</p>
+        </div>
+        <div class="destaques-grid">
+            <div class="card" data-aos="zoom-in">
+                <i class="fas fa-file-medical"></i>
+                <h3>Exames dos Animais</h3>
+                <p>Acesse a pasta completa com os laudos e exames de saúde dos nossos cães.</p>
+                <br>
+                <a href="https://www.google.com.br" target="_blank" class="btn"
+                    style="padding: 0.8rem 1.5rem; font-size: 0.8rem;">Acessar Documentos</a>
+            </div>
+            <div class="card" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-id-card"></i>
+                <h3>Pedigree Completo</h3>
+                <p>Todos os nossos filhotes são entregues com registro de pedigree oficial.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="linhagem" style="background-color: var(--white);">
+        <div style="text-align: center;" data-aos="fade-up">
+            <h2>Linhagem de Campeões</h2>
+            <p>Conheça a árvore genealógica que define a qualidade superior dos nossos animais.</p>
+        </div>
+        <div class="genealogia-container" data-aos="zoom-in-up">
+            <img src="assets/arvore_genealogica.jpg" alt="Árvore Genealógica dos Cães" class="img-genealogia">
+        </div>
+    </section>
+
+    <section id="contato">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;" id="loja-fisica">
+            <div class="info-loja" data-aos="fade-right">
+                <h2>Visite o Canil</h2>
+                <p>Atendimento exclusivo com hora marcada para garantir a tranquilidade dos nossos cães.</p>
+                <br>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--primary)"></i> <strong>Local:</strong> Fazenda
+                    Campo Verde - Pedro Régis - PB</p>
+                <p><i class="fas fa-clock" style="color: var(--primary)"></i> <strong>Visitas:</strong> Seg a Sáb: 09h
+                    às 17h</p>
+            </div>
+
+            <div data-aos="fade-left">
+                <iframe title="Mapa de localização do Canil Alba Coolies"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15848.43444036573!2d-35.0315805!3d-6.7566235!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7ade94d20c9df7bb%3A0x71515c5533c8e79d!2sPedro%20R%C3%A9gis%2C%20PB%2C%2058273-000!5e0!3m2!1spt-BR!2sbr!4v1707654321000!5m2!1spt-BR!2sbr"
+                    width="100%" height="350" style="border:0; border-radius: 20px;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <img src="/assets/logo.png" alt="Alba Coolies Logo" class="footer-logo">
+        <p>© 2026 Canil Alba Coolies - Referência em Criação de Raça.</p>
+        <div style="margin-top: 20px; font-size: 1.5rem;">
+            <a href="https://www.instagram.com/albabordercollies/" style="color: white; margin: 0 10px;" rel="noopener" aria-label="Instagram"><i
+                    class="fab fa-instagram"></i></a>
+            <a href="#" style="color: white; margin: 0 10px;" rel="noopener" aria-label="Facebook"><i
+                    class="fab fa-facebook"></i></a>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenu.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileMenu.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetZoo | Loja de Cachorros</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #d4a373;
+            --secondary: #faedcd;
+            --dark: #333d29;
+            --white: #ffffff;
+            --gray: #f8f9fa;
+            --whatsapp: #25d366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--white);
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        section {
+            padding: 100px 8%;
+        }
+
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1541364983171-a8ba01e95cfc?auto=format&fit=crop&q=80&w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        #home h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem 2.8rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        #quem-somos {
+            background: var(--gray);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .img-about {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 20px 20px 0 var(--secondary);
+        }
+
+        .destaques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        #loja-fisica {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-form {
+            max-width: 700px;
+            margin: 50px auto 0;
+            display: grid;
+            gap: 15px;
+        }
+
+        input, textarea {
+            padding: 1.2rem;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            width: 100%;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 65px;
+            height: 65px;
+            bottom: 40px;
+            right: 40px;
+            background-color: var(--whatsapp);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        @media (max-width: 992px) {
+            #quem-somos, #loja-fisica { grid-template-columns: 1fr; text-align: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botão WhatsApp (CORRIGIDO) -->
+    <a href="https://wa.me/5511999999999?text=Olá! Gostaria de saber mais sobre o PetZoo." 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="Conversar pelo WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <nav>
+        <a href="#home" class="logo">PetZoo</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#quem-somos">Quem Somos</a></li>
+            <li><a href="#destaques">Destaques</a></li>
+            <li><a href="#loja-fisica">Loja Física</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <div data-aos="fade-up">
+            <h1>O refúgio do seu melhor amigo.</h1>
+            <p>Curadoria exclusiva de produtos naturais e acessórios premium.</p>
+            <a href="#quem-somos" class="btn">Conheça o PetZoo</a>
+        </div>
+    </section>
+
+    <section id="quem-somos">
+        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&q=80&w=800" alt="Cachorro da raça Golden Retriever" class="img-about" data-aos="fade-right">
+        <div data-aos="fade-left">
+            <h2>Especialistas em <br><span style="color: var(--primary)">Felicidade Canina</span></h2>
+            <p>No PetZoo, entregamos qualidade de vida. Nossa loja física foi pensada para ser um ambiente acolhedor onde você e seu pet se sintam em casa.</p>
+        </div>
+    </section>
+
+    <section id="destaques">
+        <div style="text-align: center;" data-aos="fade-up">
+            <h2>Destaques do Mês</h2>
+        </div>
+        <div class="destaques-grid">
+            <div class="card" data-aos="zoom-in">
+                <i class="fas fa-bone"></i>
+                <h3>Alimentação Real</h3>
+                <p>Petiscos desidratados 100% naturais.</p>
+            </div>
+            <div class="card" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-paw"></i>
+                <h3>Acessórios PetZoo</h3>
+                <p>Design ergonômico e estampas exclusivas.</p>
+            </div>
+            <div class="card" data-aos="zoom-in" data-aos-delay="400">
+                <i class="fas fa-brain"></i>
+                <h3>Enriquecimento</h3>
+                <p>Brinquedos que estimulam a inteligência.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="loja-fisica">
+        <div class="info-loja" data-aos="fade-right">
+            <h2>Nossa Casa</h2>
+            <p><i class="fas fa-map-marker-alt" style="color: var(--primary)"></i> <strong>Endereço:</strong> Av. Paulista, 1000 - São Paulo - SP</p>
+            <p><i class="fas fa-clock" style="color: var(--primary)"></i> <strong>Horário:</strong> Seg a Sáb: 09h às 19h</p>
+        </div>
+        
+        <div data-aos="fade-left">
+            <iframe 
+                title="Mapa de localização do PetZoo"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.19750379116!2d-46.654516323758!3d-23.561334461864147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c7f6071415%3A0x66c0d0246f4070a7!2sAv.%20Paulista%2C%201000%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" 
+                width="100%" 
+                height="400" 
+                style="border:0; border-radius: 20px;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    
+
+    <footer>
+        <p class="logo" style="color: white;">PetZoo</p>
+        <p>&copy; 2024 - Todos os direitos reservados.</p>
+        <div style="margin-top: 20px; font-size: 1.5rem;">
+            <!-- Links de redes sociais (CORRIGIDOS) -->
+            <a href="#" style="color: white; margin: 0 10px;" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" style="color: white; margin: 0 10px;" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+</html>
